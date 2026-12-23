@@ -23,7 +23,7 @@
   const SHIRT = ['#5BB8FF', '#FFCB1F', '#7FD1AE', '#F08BB4', '#B9A5F5'], hash = s => [...String(s)].reduce((a, c) => (a * 33 + c.charCodeAt(0)) >>> 0, 11);
   // Twarz rozmówcy: n spokój, s życzliwość, a złość, d smutek, c pogarda, w niepokój, x strach.
   function face(name, f = 'n', cls = '') {
-    const n = hash(name), sk = SKIN[n % 4], hr = HAIR[(n >> 3) % 6], long = /a$/i.test(String(name).split(' ')[0]) && !/^(Kuba|Kolega|Barnaba|Kosma|Sasza)$/.test(name);
+    const n = hash(name), sk = SKIN[n % 4], hr = /^(Teresa|Stefan|Zofia|Krystyna|Henryk|Tadeusz|Grażyna)$/.test(name) ? HAIR[5] : HAIR[(n >> 3) % 5], long = /a$/i.test(String(name).split(' ')[0]) && !/^(Kuba|Kolega|Barnaba|Kosma|Sasza)$/.test(name);
     const br = { n: 'M31 43h13M56 43h13', s: 'M31 42q6-4 13-1M56 41q7-3 13 1', a: 'M30 38l15 8M70 38l-15 8', d: 'M30 45l14-6M70 45l-14-6', c: 'M31 44h13M56 38q7-5 13 0', w: 'M30 43l14-5M70 43l-14-5', x: 'M30 37l13-4M70 37l-13-4' }[f] || '';
     const ey = f === 'x' ? '<circle cx="38" cy="50" r="6.5" fill="#fff"/><circle cx="62" cy="50" r="6.5" fill="#fff"/><circle cx="38" cy="50" r="2.6"/><circle cx="62" cy="50" r="2.6"/>' : f === 's' ? '<path d="M34 51q4-5 8 0M58 51q4-5 8 0" fill="none" stroke="#1E1B3A" stroke-width="3" stroke-linecap="round"/>' : f === 'c' ? '<path d="M33 50h10M57 50h10" stroke="#1E1B3A" stroke-width="3.6" stroke-linecap="round"/>' : `<circle cx="38" cy="51" r="3.4"/><circle cx="62" cy="51" r="3.4"/>`;
     const mo = { n: 'M42 69h16', s: 'M38 65q12 13 24 0', a: 'M39 72q11-9 22 0', d: 'M40 72q10-7 20 0', c: 'M41 70q12 2 19-6', w: 'M41 70q5-5 9 0t9 0', x: '' }[f];
