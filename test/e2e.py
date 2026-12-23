@@ -55,8 +55,14 @@ try:
         ph[0].click('.lnk[data-p=quit]'); ph[0].wait_for_selector('.pick'); assert 'Dołącz do scenki' in ph[0].inner_text('.pick'); ph[1].context.set_offline(True); sql("update co_players set seen_at=now()-interval '50 seconds' where name='Bo'")
         ph[2].click('[data-p=begin]'); finish([ph[2]]); ph[1].context.set_offline(False); print('odmowa i utrata połączenia: OK')
         ph[1].reload(); ph[1].click('[data-m=replay]'); ph[1].wait_for_selector('.play,.intro,.guess'); 
+        # Trójka: dokładnie trzy osoby, bez komputera.
+        h.click('[data-h=list]') if h.query_selector('[data-h=list]') else 0; h.wait_for_selector('[data-ft="3"]'); h.click('[data-fk=""]'); h.click('[data-ft="3"]'); assert h.locator('.scenes [data-s]').count() == 3; h.click('[data-ft=""]'); h.click('[data-s=Z14]'); h.click('[data-go]'); h.wait_for_selector('.hplay'); assert 'komputer' not in h.inner_text('.games')
+        for p in ph:
+            p.wait_for_function("document.querySelector('.intro')&&document.querySelector('.intro').innerText.includes('Klucz na wszelki')")
+            if p.query_selector('[data-p=begin]'): p.click('[data-p=begin]')
+        finish(ph); h.wait_for_function("document.querySelector('.count').textContent.includes('1 z 1')"); h.click('[data-h=debrief]'); h.wait_for_selector('.hdeb'); fits(h, 'omówienie trójki'); print('trójka: OK')
         # Gra swobodna: dwie osoby szukają partnera i trafiają do jednej scenki.
-        ph[2].click('[data-p=quit]'); ph[2].wait_for_selector('.pick'); ph[0].click('[data-s=Z3]'); ph[0].wait_for_selector('.eyes'); ph[2].click('[data-s=M3]'); ph[2].wait_for_selector('.intro'); ph[0].wait_for_selector('.intro'); assert 'Wieczór osobno' in ph[2].inner_text('.intro')
+        [(p.click('[data-p=quit]'), p.wait_for_selector('.pick')) for p in ph]; ph[0].click('[data-s=Z3]'); ph[0].wait_for_selector('.eyes'); ph[2].click('[data-s=M3]'); ph[2].wait_for_selector('.intro'); ph[0].wait_for_selector('.intro'); assert 'Wieczór osobno' in ph[2].inner_text('.intro')
         for p in (ph[0], ph[2]): p.click('[data-p=begin]')
         finish([ph[0], ph[2]]); assert '(Cyd)' in ph[0].inner_text('.deb'); print('gra swobodna w parze: OK')
         # Pokój bez trenera: założyciel uruchamia scenkę wszystkim.
@@ -66,7 +72,7 @@ try:
         # Wszystkie scenki solo z komputerem, oba kierunki opcji.
         s = page(390, 844); s.click('[data-m=solo]')
         for i in [x['id'] for x in s.evaluate('SCENES.map(s=>({id:s.id}))')]: s.click(f'[data-s={i}]'); s.wait_for_selector('.intro'); fits(s, i); s.click('[data-p=begin]'); finish([s]); fits(s, i + ' omówienie'); s.click('[data-p=quit]'); s.wait_for_selector('.pick')
-        assert s.inner_text('.pick').count('zagrana') == 15; print('15 scenek z komputerem: OK')
+        s.click('[data-fk=""]') if s.query_selector('[data-fk=""]') else 0; n = s.inner_text('.pick'); assert n.count('już była') == 45, n.count('już była'); print('45 scenek z komputerem: OK')
         l = page(1280, 800); l.click('[data-m=lib]'); l.click('[data-s=P1]'); assert 'Nadmierne wymagania' in l.inner_text('dialog'); l.click('[data-x]'); l.click('[data-l=tab][data-k=f]'); l.click('[data-fx=podp]'); l.click('[data-x]'); l.click('[data-l=in]'); assert 'Konto autora' in l.inner_text('dialog')
         print('błędy:', err or 'brak')
 finally: srv.terminate()

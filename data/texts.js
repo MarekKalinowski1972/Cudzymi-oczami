@@ -9,7 +9,7 @@ window.TEXTS = {
 
 **Kiedy przerwać?** Zawsze możesz wyjść ze scenki, bez podawania powodu. Jeśli któryś temat dotyczy Cię osobiście, porozmawiaj z kimś zaufanym lub ze specjalistą. Telefon wsparcia dla dorosłych w kryzysie emocjonalnym: **116 123**. Dla dzieci i młodzieży: **116 111**. Niebieska Linia dla osób doznających przemocy: **800 120 002**. Nagłe zagrożenie: **112**.
 
-**Skąd treść?** Schematy: J. E. Young, J. S. Klosko, M. E. Weishaar, Schema Therapy (2003). Scenki, liczby i ceny są autorskie i służą rozmowie, a nie pomiarowi.`,
+**Skąd treść?** Schematy: J. E. Young, J. S. Klosko, M. E. Weishaar, Schema Therapy (2003). Część soczewek to propozycje z autorskiego modelu „Elementale umysłu” i omówienie wtedy o tym mówi. Scenki, liczby i ceny są autorskie i służą rozmowie, a nie pomiarowi.`,
   help_home: `**Mam kod:** wpisz kod z ekranu trenera i swój pseudonim.
 
 **Prowadzę zajęcia:** ten ekran pokazujesz na rzutniku. Uczestnicy dołączają telefonami. Wybierasz scenkę, a gra sama łączy ludzi w pary lub czwórki.
@@ -34,14 +34,30 @@ window.TEXTS = {
 
 Nie wiesz, czy ekran mówi prawdę. Druga osoba też tego nie wie.`,
   note: 'Jedna scenka niczego nie dowodzi. Każdemu zdarza się tak zobaczyć sytuację, zwłaszcza w stresie albo po źle przespanej nocy. Nie rozpoznawaj po tym siebie ani innych.',
-  note_0: 'Neurotyczność to cecha, którą każdy ma w jakimś stopniu. Wysoki poziom nie jest zaburzeniem i nie skazuje na wybuchy.',
+  note_0: 'To cecha z Wielkiej Piątki. Każdy ma ją w jakimś stopniu, a oba krańce mają swoje zalety i koszty.',
+  note_neur: 'Neurotyczność to cecha, którą każdy ma w jakimś stopniu. Wysoki poziom nie jest zaburzeniem i nie skazuje na wybuchy.',
   note_4: 'Mowa o cesze, którą każdy ma w jakimś stopniu, a nie o zaburzeniu osobowości.',
   note_5: 'Styl przywiązania to skłonność, która zależy też od partnera i może się zmieniać. To nie etykieta.',
   note_8: 'Rozpoznanie stawia lekarz psychiatra albo psycholog, po rozmowie i dłuższej obserwacji. Liczy się nasilenie, czas trwania i to, jak bardzo trudność przeszkadza w życiu.',
   note_10: 'Schematy ma prawie każdy. Kłopot zaczyna się, gdy jeden z nich regularnie decyduje za Ciebie.',
   note_13: 'Mechanizmów obronnych używa każdy, zwykle bezwiednie. Kłopot zaczyna się, gdy na stałe zastępują rozmowę i fakty.',
+  note_1: 'Temperament to w dużej mierze wrodzony styl reagowania. Nie ma temperamentów dobrych i złych, są lepiej lub gorzej dopasowane do sytuacji.',
+  note_2: 'Typy temperamentu to dawne, uproszczone nazwy. Dziś mówi się raczej o cechach o różnym nasileniu.',
+  note_3: 'To cecha temperamentu, a nie wada. Obie skrajności mają swoje zalety i koszty.',
+  note_9: 'To opis nasilenia, a nie rozpoznanie. U tej samej osoby zmienia się z sytuacją i z czasem.',
+  note_12: 'Tryb to chwilowy stan, w który każdy czasem wpada. Nie opisuje całej osoby.',
+  note_15: 'Tego schematu nie ma na liście Younga. To propozycja z autorskiego modelu, pomocna w rozmowie, a nie diagnoza.',
+  note_16: 'Tej nazwy nie ma na oficjalnych listach rozpoznań. Opisuje jednak prawdziwy kłopot, o którym warto porozmawiać ze specjalistą, jeśli przeszkadza w życiu.',
+  note_17: 'To robocza nazwa sposobu radzenia sobie z trudnym uczuciem. Każdy czasem tak robi.',
+  note_18: 'To cecha, która u każdego ma inne nasilenie. Nie jest zaburzeniem.',
   habit: 'Napięcie było tak wysokie, że zamiast trudnego wyboru wyszedł odruch, czyli to, co najłatwiejsze. Tak działa automatyzm. Dlatego trudne rozmowy lepiej przerwać i dokończyć później.',
   own: 'Chęć była dobra, a skutek zły. Przy skrajnym napięciu odruch bywa szybszy niż decyzja. To wyjaśnia, co się stało, ale niczego nie usprawiedliwia. Odepchnięcie to przemoc. Odpowiada za nie ten, kto odepchnął, nigdy druga osoba.',
   help_neur: 'Jeśli boisz się kogoś bliskiego: Niebieska Linia 800 120 002, bezpłatnie, całą dobę. Jeśli boisz się własnych wybuchów, też możesz tam zadzwonić i zapytać o pomoc. W nagłym zagrożeniu: 112.',
-  help_depr: 'Telefon wsparcia dla dorosłych w kryzysie emocjonalnym: 116 123. Dla dzieci i młodzieży: 116 111. Oba bezpłatne, całą dobę. W nagłym zagrożeniu życia: 112.'
+  help_depr: 'Telefon wsparcia dla dorosłych w kryzysie emocjonalnym: 116 123. Dla dzieci i młodzieży: 116 111. Oba bezpłatne, całą dobę. W nagłym zagrożeniu życia: 112.',
+  help_uzal: 'Telefon Zaufania „Uzależnienia behawioralne”: 801 889 880, codziennie od 17 do 22, opłata według taryfy operatora. Mogą dzwonić także bliscy. Leczenie w poradni na NFZ jest bezpłatne.',
+  help_paran: 'Sprawdzanie telefonu, lokalizacji i kontaktów partnera to kontrola, a nie troska. Jeśli czujesz się kontrolowany, kontrolowana albo boisz się bliskiej osoby: Niebieska Linia 800 120 002, bezpłatnie, całą dobę. W nagłym zagrożeniu: 112.',
+  help_rozszcz: 'Poniżanie i strach przed reakcją partnera to też przemoc, nawet bez uderzenia. Niebieska Linia 800 120 002, bezpłatnie, całą dobę. Możesz tam zadzwonić także w sprawie przyjaciółki lub przyjaciela.',
+  help_panika: 'Pierwszy taki epizod, silny ból w klatce piersiowej, omdlenie albo objawy, które nie mijają, wymagają pomocy medycznej: 112.',
+  help_bpd: 'Telefon wsparcia dla dorosłych w kryzysie emocjonalnym: 116 123, bezpłatnie, całą dobę. W nagłym zagrożeniu życia: 112.',
+  help_doznan: 'Gdy ktoś chce prowadzić po alkoholu: zabierz kluczyki i zaproponuj inny powrót. Jeśli mimo to odjedzie, zadzwoń pod 112. To może uratować życie.'
 };

@@ -1,17 +1,17 @@
 # Cudzymi oczami
 
-Minigry decyzyjne. Każda postać patrzy przez soczewkę (schemat, zaburzenie, styl przywiązania, mechanizm obronny, cecha), która zmienia ceny wyborów, słowa partnera i wskaźniki na ekranie. Gracz odgaduje soczewkę dopiero po scence. 15 scenek: praca, związek, młodzi dorośli (po dwie solo, dwie dla par i jedna dla czwórki). 28 soczewek.
+Minigry decyzyjne. Każda postać patrzy przez soczewkę (schemat, zaburzenie, styl przywiązania, mechanizm obronny, cecha), która zmienia ceny wyborów, słowa partnera i wskaźniki na ekranie. Gracz odgaduje soczewkę dopiero po scence. 45 scenek: praca, związek, młodzi dorośli (w każdej kategorii 6 solo, 6 dla par, 1 dla trójki i 2 dla czwórki). 85 soczewek.
 
 ## Tryby
 
-- **Prowadzę zajęcia:** trener uruchamia scenkę, gra losowo łączy obecnych w pary lub czwórki. Brakujące miejsca zajmuje komputer.
+- **Prowadzę zajęcia:** trener uruchamia scenkę, gra losowo łączy obecnych w pary, trójki lub czwórki. Brakujące miejsca zajmuje komputer.
 - **Gramy bez trenera:** pokój z kodem, każdy uruchamia scenki sam, gra szuka mu partnera (po 15 s zastępuje go komputer).
 - **Gra z komputerem** i **Pokaz:** jedno urządzenie, bez sieci.
 
 ## Zasady
 
 - Żetony akcji płacą za wybory. Cena przez soczewkę (`c`) różni się od zwykłej (`c0`). Najtańsza opcja jest zawsze dostępna.
-- Napięcie 0–10. Przy 9 i więcej trudny wybór (cena od 4) zamienia się w najtańszy odruch. W scence „Ręka szybsza od głowy” automatyzm ma własny próg i skutek.
+- Napięcie 0–10. Przy 9 i więcej trudny wybór (cena od 4) zamienia się w najtańszy odruch. Niektóre opcje mają własny automatyzm (`auto`): próg napięcia i skutek. `soft: 1` oznacza odruch, który nie zamyka drogi do dobrego zakończenia, a `why` to jego wyjaśnienie w omówieniu.
 - Punkty do 100: własne wybory 60 (względem najlepszego możliwego wyniku roli), zakończenie 20, odgadnięcie soczewki 20.
 - Przemoc zawsze zamyka drogę do dobrego zakończenia. Omówienie mówi wprost o odpowiedzialności i podaje numery pomocy.
 
@@ -20,7 +20,8 @@ Minigry decyzyjne. Każda postać patrzy przez soczewkę (schemat, zaburzenie, s
 | Plik | Zawartość |
 |---|---|
 | `data/scenes-*.js` | scenki (opis pól na początku każdego pliku) |
-| `data/factors.js`, `data/texts.js` | soczewki, pomoc, dopiski „to jeszcze nie diagnoza” |
+| `data/third.js` | czyny w trzeciej osobie, tak jak widzi je partner i trener |
+| `data/factors.js`, `data/factors2.js`, `data/texts.js` | soczewki, pomoc, dopiski „to jeszcze nie diagnoza” |
 | `engine.js` | przebieg, automatyzm, punkty, komputer jako partner |
 | `net.js` | Supabase, tryb bez sieci, konto autora |
 | `app.js`, `styles.css` | ekrany |
@@ -31,6 +32,6 @@ Ilustracja scenki: pole „Adres ilustracji” w trybie autora (`img`).
 
 ## Testy
 
-`npm install`, `npm test` (zasady, treść i skrypt SQL na prawdziwym PostgreSQL), `npm run balance` (czy każde zakończenie jest osiągalne), `npm run test:e2e` (trener i telefony w Chrome). `npm start` uruchamia całą grę lokalnie.
+`npm install`, `npm test` (zasady, treść i skrypt SQL na prawdziwym PostgreSQL), `npm run balance` (czy każde zakończenie jest osiągalne), `node tools/tune.js P6 …` (propozycja liczby żetonów), `npm run test:e2e` (trener i telefony w Chrome). `npm start` uruchamia całą grę lokalnie.
 
 Emoji: Fluent Emoji (Microsoft, MIT) i Noto Emoji (Google, Apache 2.0) z własnymi ramkami i tłami. Kod QR: qrcode-generator (MIT). Krój: Figtree (OFL).

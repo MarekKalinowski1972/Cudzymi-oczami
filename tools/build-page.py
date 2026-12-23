@@ -2,8 +2,8 @@
 import os,sys,shutil,json
 from PIL import Image
 R=os.path.join(os.path.dirname(__file__),'..'); O=sys.argv[1]; shutil.rmtree(O,ignore_errors=True); os.makedirs(O+'/data'); os.makedirs(O+'/lib')
-for f in ('app.js','net.js','engine.js','config.js','data/factors.js','data/scenes-solo.js','data/scenes-pair.js','data/scenes-group.js','data/texts.js','lib/qrcode.js'): shutil.copy(R+'/'+f,O+'/'+f)
-shutil.copytree(R+'/fonts',O+'/fonts'); L=sorted(os.listdir(R+'/emoji')); w=7; h=-(-len(L)//w); q=176; im=Image.new('RGBA',(w*q,h*q))
+for f in ('app.js','net.js','engine.js','config.js','data/factors.js','data/factors2.js','data/scenes-solo.js','data/scenes-pair.js','data/scenes-group.js','data/scenes-praca.js','data/scenes-zwiazek.js','data/scenes-mlodzi.js','data/third.js','data/texts.js','lib/qrcode.js'): shutil.copy(R+'/'+f,O+'/'+f)
+shutil.copytree(R+'/fonts',O+'/fonts'); L=sorted(os.listdir(R+'/emoji')); w=10; h=-(-len(L)//w); q=176; im=Image.new('RGBA',(w*q,h*q))
 for i,f in enumerate(L): im.paste(Image.open(f'{R}/emoji/{f}').convert('RGBA').resize((q,q),Image.LANCZOS),(i%w*q,i//w*q))
 im.save(O+'/emoji.webp',quality=84,method=6)
 open(O+'/data/sprite.js','w').write('window.SPRITE='+json.dumps(dict(w=w,h=h,i={f[:-5]:i for i,f in enumerate(L)}),separators=(',',':'))+';')

@@ -1,8 +1,9 @@
 /* Cudzymi oczami: zasady. Czyste funkcje: ten sam zapis ruchów daje na każdym telefonie ten sam wynik.
    Ruch: moves[krok][miejsce] = { o: numer opcji }. Kroki 90+ to zakończenie (99: wynik gracza). */
 (function () {
-  const CAT = { 0: ['#0072CE', '#fff', 'Wielka Piątka'], 4: ['#4A0D26', '#FFD9E6', 'Ciemna triada'], 5: ['#E64980', '#2A0713', 'Styl przywiązania'], 8: ['#C92A2A', '#fff', 'Zaburzenie lub neuroatypowość'], 10: ['#8E24AA', '#fff', 'Wczesny schemat Younga'], 13: ['#64748B', '#fff', 'Mechanizm obronny'] };
+  const CAT = { 0: ['#0072CE', '#fff', 'Wielka Piątka'], 1: ['#008C9A', '#00181B', 'Temperament'], 2: ['#E8590C', '#2B0E00', 'Typ temperamentu'], 3: ['#0B5D45', '#D8FFF1', 'Temperament'], 9: ['#7A8F00', '#1A1F00', 'Wymiar funkcjonowania'], 12: ['#9C5B2E', '#FFF1E4', 'Tryb schematu Younga'], 15: ['#D79BF0', '#2A0B38', 'Schemat spoza listy Younga (propozycja)'], 16: ['#FF8A73', '#3A0D04', 'Zespół spoza oficjalnych klasyfikacji'], 17: ['#8FE3D9', '#06302B', 'Obrona (nazwa robocza)'], 18: ['#C6E84F', '#232B00', 'Cecha osobowości'], 4: ['#4A0D26', '#FFD9E6', 'Ciemna triada'], 5: ['#E64980', '#2A0713', 'Styl przywiązania'], 8: ['#C92A2A', '#fff', 'Zaburzenie lub neuroatypowość'], 10: ['#8E24AA', '#fff', 'Wczesny schemat Younga'], 13: ['#64748B', '#fff', 'Mechanizm obronny'] };
   const KIND = { nadm: 10, gad: 8, proj: 13, podp: 10, wstyd: 10, adhd: 8, samop: 10, rosz: 10, negat: 10, poraz: 10, depr: 8, neur: 0, unik: 5, lek: 5, zaprz: 13, kar: 10, uwik: 10, dem: 10, apro: 10, zaham: 10, ls: 8, samok: 10, nieuf: 10, asd: 8, zran: 10, izol: 10, narc: 4, zalez: 10 };
+  for (const [k, f] of Object.entries(window.FACTORS)) if (f.k !== undefined) KIND[k] = f.k;
   const SETS = { P: 'Praca', Z: 'Związek', M: 'Młodzi dorośli' }, HOT = 9, BREAK = 2, DEAR = 4, HELP = ['neur', 'depr'];
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), scene = id => window.SCENES.find(s => s.id === id);
   const seats = s => s.roles.length, actors = (s, i) => s.type === 'pair' ? [s.steps[i].a] : s.roles.map((_, k) => k);
@@ -11,7 +12,7 @@
   // Co naprawdę się dzieje po wyborze. Automatyzm: bardzo wysokie napięcie zamienia trudny wybór na odruch.
   function resolve(s, i, seat, o, st) {
     const l = opts(s, i, seat), x = l[o] || l[0];
-    if (x.auto) return st.nap >= x.auto.nap ? { o, real: { ...x, t: x.auto.t, v: x.auto.v, n: 2, plus: 0 }, auto: 'own' } : { o, real: x };
+    if (x.auto) return st.nap >= x.auto.nap ? { o, real: { ...x, t: x.auto.t, v: x.auto.v, n: 2, plus: 0, why: x.auto.why }, auto: x.auto.soft ? 'soft' : 'own' } : { o, real: x };
     if (st.nap >= HOT && x.c >= DEAR && !s.steps[i].vote) { const j = cheapest(l); if (j !== o) return { o, real: l[j], j, auto: 'habit' }; }
     return { o, real: x };
   }
@@ -54,12 +55,14 @@
   function bot(s, i, seat, st, rnd = Math.random) { const l = opts(s, i, seat), w = l.map((o, j) => canPay(l, j, st.tok) ? (o.v + 1.5) / (o.c + 2) : 0); let x = rnd() * w.reduce((a, b) => a + b, 0); for (let j = 0; j < l.length; j++) if ((x -= w[j]) <= 0 && w[j]) return j; return cheapest(l); }
   // Co widzi gracz z wypowiedzi innej osoby (soczewka patrzącego).
   function heard(s, rec, viewer) {
-    const x = rec.real, real = { t: x.t, f: rec.auto === 'own' ? 'a' : s.type === 'pair' ? x.as.f || 'n' : 'n' };
-    if (s.type === 'pair') { const f = x.as ? x.as.f : 'n', tf = x.f || trueFace(x); return { t: x.as ? x.as.t : x.t, f, real: { t: x.t, f: tf }, twist: !!x.as && x.as.t !== x.t }; }
-    const a = x.as && x.as[viewer]; return a ? { t: a[0], f: a[1], real: { t: x.t, f: trueFace(x) }, twist: true } : { t: x.t, f: trueFace(x), real: { t: x.t, f: trueFace(x) }, twist: false };
+    const x = rec.real, t = by(x.t), f = x.f || trueFace(x);
+    if (s.type === 'pair') return { t: x.as ? x.as.t : t, f: x.as ? x.as.f : 'n', real: { t, f }, twist: !!x.as && x.as.t !== x.t };
+    const a = x.as && x.as[viewer]; return a ? { t: a[0], f: a[1], real: { t, f: trueFace(x) }, twist: true } : { t, f: trueFace(x), real: { t, f: trueFace(x) }, twist: false };
   }
+  // Czyn widziany przez kogoś innego: „Wychodzisz” → „Zosia wychodzi”.
+  const by = t => (window.THIRD || {})[t] || t;
   const trueFace = o => o.v >= 3 ? 's' : o.v === 2 ? 'n' : o.v === 1 ? 'w' : 'd';
   // Kroki solowe: opis sytuacji zależy od tego, czy zadziałał automatyzm.
-  const sit = (s, i, seat, log) => { const st = s.steps[i]; if (s.type === 'group') return st.vote ? { t: st.s, real: st.s } : { t: st.s[seat], real: st.real }; const x = st.after && log.some(rec => rec.some(r => r.auto === 'own')) ? st.after : st; return { t: x.s, f: x.f, real: x.real, rf: x.rf }; };
-  window.ENGINE = { BREAK, CAT, KIND, SETS, HOT, DEAR, HELP, scene, seats, actors, opts, cheapest, run, best, canPay, points, guesses, bot, heard, sit, resolve, trueFace };
+  const sit = (s, i, seat, log) => { const st = s.steps[i]; if (s.type === 'group') return st.vote ? { t: st.s, real: st.s } : { t: st.s[seat], real: st.real }; const x = st.after && log.some(rec => rec.some(r => r.auto === 'own' || r.auto === 'soft')) ? st.after : st; return { t: x.s, f: x.f, real: x.real, rf: x.rf }; };
+  window.ENGINE = { BREAK, CAT, KIND, SETS, HOT, DEAR, HELP, scene, seats, actors, opts, cheapest, run, best, canPay, points, guesses, bot, heard, by, sit, resolve, trueFace };
 })();

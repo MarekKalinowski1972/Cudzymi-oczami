@@ -1,10 +1,10 @@
 // Treść i zasady: komplet pól, zawsze jest wybór, wynik zawsze w 0–100, ten sam zapis daje ten sam wynik.
-const assert = require('assert'); global.window = global; for (const f of ['factors', 'scenes-solo', 'scenes-pair', 'scenes-group', 'texts']) require('../data/' + f + '.js'); require('../engine.js');
-const E = ENGINE; assert.equal(SCENES.length, 15); assert.equal(new Set(SCENES.map(s => s.id)).size, 15); const F = new Set(), T = 'nsadcwx';
-for (const k of 'PZM') for (const [t, n] of [['solo', 2], ['pair', 2], ['group', 1]]) assert.equal(SCENES.filter(s => s.k === k && s.type === t).length, k + t === 'Zsolo' ? 2 : n, k + t);
-for (const k in FACTORS) { for (const p of ['name', 'o', 'd', 'w', 'z']) assert(FACTORS[k][p], k + p); assert(E.CAT[E.KIND[k]], k); assert(TEXTS['note_' + E.KIND[k]], k); }
+const assert = require('assert'); global.window = global; for (const f of ['factors', 'factors2', 'scenes-solo', 'scenes-pair', 'scenes-group', 'scenes-praca', 'scenes-zwiazek', 'scenes-mlodzi', 'third', 'texts']) require('../data/' + f + '.js'); require('../engine.js');
+const E = ENGINE; assert.equal(SCENES.length, 45); assert.equal(new Set(SCENES.map(s => s.id)).size, 45); assert.equal(new Set(SCENES.map(s => s.title)).size, 45); const F = new Set(), T = 'nsadcwx';
+for (const k of 'PZM') { const l = SCENES.filter(s => s.k === k); assert.equal(l.length, 15); for (const [n, c] of [[1, 6], [2, 6], [3, 1], [4, 2]]) assert.equal(l.filter(s => s.roles.length === n).length, c, k + n); }
+for (const k in FACTORS) { for (const p of ['name', 'o', 'd', 'w', 'z']) assert(FACTORS[k][p], k + p); assert(E.CAT[E.KIND[k]], k); assert(TEXTS['note_' + E.KIND[k]], k); assert(require('fs').existsSync(__dirname + '/../emoji/' + k + '.webp'), k); }
 for (const s of SCENES) {
-  assert.equal(s.roles.length, { solo: 1, pair: 2, group: 4 }[s.type]); assert(s.q.length >= 3); s.roles.forEach((r, k) => { F.add(r.f); assert(FACTORS[r.f], s.id); const g = E.guesses(s, k); assert.equal(new Set(g).size, 3); assert(g.includes(r.f)); });
+  assert(({ solo: [1], pair: [2], group: [3, 4] })[s.type].includes(s.roles.length)); assert(s.q.length >= 3); s.roles.forEach((r, k) => { F.add(r.f); assert(FACTORS[r.f], s.id); const g = E.guesses(s, k); assert.equal(new Set(g).size, 3); assert(g.includes(r.f)); });
   s.steps.forEach((st, i) => { for (const k of E.actors(s, i)) { const l = E.opts(s, i, k); assert(l.length >= 2 && l.length <= 6); for (const o of l) { assert(o.t && o.r, s.id + i); assert(o.c >= 0 && o.c0 >= 0 && o.v >= 0 && o.v <= 3); if (s.type === 'pair') assert(o.as.t && T.includes(o.as.f) && T.includes(o.f)); if (s.type === 'group' && !st.vote) for (const [z, x] of Object.entries(o.as)) assert(+z !== k && x[0] && T.includes(x[1]), s.id + i + k); } } });
   for (let g = 0; g < 1500; g++) {
     const m = {}; let r = E.run(s, m), n = 0;
@@ -16,4 +16,7 @@ for (const s of SCENES) {
 assert.equal(F.size, Object.keys(FACTORS).length, 'każda soczewka występuje');
 // Automatyzm: przytulenie przy napięciu 7 wychodzi źle, po wcześniejszym uspokojeniu wychodzi dobrze.
 const z = E.scene('Z2'); assert.equal(E.run(z, { 0: { 0: { o: 1 } }, 1: { 0: { o: 0 } } }).log[1][0].auto, 'own'); assert(!E.run(z, { 0: { 0: { o: 0 } }, 1: { 0: { o: 0 } } }).log[1][0].auto);
+// Druga strona nie czyta „Wychodzisz” o kimś innym: każdy czyn ma wersję w trzeciej osobie, a każdy klucz pasuje do istniejącej opcji.
+{ const all = new Set(); for (const s of SCENES) if (s.type !== 'solo') for (const st of s.steps) if (!st.vote) for (const o of (st.per || [st.opts]).flat()) { all.add(o.t); if (o.t.replace(/„[^”]*”/g, '').replace(/[\s.,:–?!]/g, '')) assert(THIRD[o.t], s.id + ' ' + o.t); }
+  for (const k in THIRD) assert(all.has(k), 'nieużywany: ' + k); }
 console.log('zasady i treść OK');
