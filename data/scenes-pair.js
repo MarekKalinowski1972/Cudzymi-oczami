@@ -6,10 +6,10 @@
     { id: 'P3', k: 'P', type: 'pair', title: '„Możesz dziś zostać dłużej?”', problem: 'Prośba, która brzmi jak groźba: podporządkowanie i projekcja', q: ['Czy Olek w ogóle wiedział, że może odmówić?', 'Skąd Renata wzięła złość, którą widziała u Olka?', 'Jak prosić, żeby „nie” było możliwe?'],
       roles: [
         { name: 'Renata', who: 'kierowniczka zespołu', f: 'proj', tok: 11, nap: 6, intro: 'Od rana jesteś wściekła: klient przesunął termin na jutro, a dyrektor powiedział „jakoś to ogarnijcie”. Ktoś musi zostać do siódmej. Idziesz do Olka.', goal: 'Dopilnuj, żeby praca była zrobiona, i zachowaj dobry zespół.', sees: [{ l: 'Złość Olka', v: 80, real: 10 }] },
-        { name: 'Olek', who: 'specjalista, pracuje tu od roku', f: 'podp', tok: 14, nap: 4, intro: 'Po pracy masz odebrać siostrę z dworca. Przyjeżdża pierwszy raz od pół roku. Szefowa idzie w Twoją stronę.', goal: 'Odbierz siostrę i nie zepsuj relacji z szefową.', sees: [{ l: 'Ryzyko zwolnienia za odmowę', v: 75, real: 1 }] }],
+        { name: 'Olek', who: 'specjalista, pracuje tu od roku', f: 'podp', tok: 14, nap: 3, intro: 'Po pracy masz odebrać siostrę z dworca. Przyjeżdża pierwszy raz od pół roku. Szefowa idzie w Twoją stronę.', goal: 'Odbierz siostrę i nie zepsuj relacji z szefową.', sees: [{ l: 'Ryzyko zwolnienia za odmowę', v: 75, real: 1 }] }],
       steps: [
         { a: 0, opts: [
-          o('„Klient przesunął termin na jutro. Możesz zostać do siódmej? Jeśli nie, szukam dalej”.', 4, 1, 0, 3, 'Będzie się wykręcać, widać po minie.', '„Klient czeka do jutra. Zostajesz do siódmej. Chyba że mam poszukać kogoś na twoje miejsce”.', 'a', 3),
+          o('„Klient przesunął termin na jutro. Możesz zostać do siódmej? Jeśli nie, szukam dalej”.', 4, 1, 0, 3, 'Będzie się wykręcać, widać po minie.', '„Klient czeka do jutra. Zostajesz do siódmej. Chyba że mam poszukać kogoś na twoje miejsce”.', 'a', 2),
           o('„Potrzebuję cię dziś do siódmej”.', 1, 1, 0, 1, 'Krótko, bo i tak zacznie marudzić.', '„Do siódmej. I nie chcę słyszeć, że masz plany”.', 'a', 3),
           o('„Mam nadzieję, że dziś nikt nie będzie patrzył na zegarek”.', 0, 3, 1, 0, 'Niech wie, że to widzisz.', '„Zobaczymy, komu tu naprawdę zależy na pracy. Ja sobie zapisuję”.', 'c', 4, 'a')] },
         { a: 1, opts: [
@@ -37,8 +37,8 @@
 
     { id: 'P4', k: 'P', type: 'pair', title: 'Parę uwag do projektu', problem: 'Informacja zwrotna: wstyd z jednej strony, dziurawa uwaga z drugiej', q: ['Które zdanie Marcela zabolało, choć nie miało?', 'Jak Ida mogła sprawdzić, co Marcel usłyszał?', 'Jak dawać uwagi, żeby dało się z nich skorzystać?'],
       roles: [
-        { name: 'Ida', who: 'autorka projektu', f: 'wstyd', tok: 12, nap: 5, intro: 'Robiłaś ten projekt trzy tygodnie. Marcel miał go przejrzeć przed pokazaniem dyrekcji. Siada obok z laptopem.', goal: 'Wyjdź z listą konkretnych poprawek.', sees: [{ l: 'Ocena projektu przez Marcela', v: 20, real: 80 }] },
-        { name: 'Marcel', who: 'kolega, który sprawdza projekt', f: 'adhd', tok: 9, nap: 4, intro: 'Projekt Idy jest dobry. Masz trzy uwagi, ale zostawiłeś kartkę przy ekspresie. Za kwadrans następne spotkanie.', goal: 'Przekaż trzy uwagi tak, żeby Ida mogła z nich skorzystać.', sees: [{ l: 'Ile z rozmowy do Ciebie dociera', v: 95, real: 45 }] }],
+        { name: 'Ida', who: 'autorka projektu', f: 'wstyd', tok: 13, nap: 5, intro: 'Robiłaś ten projekt trzy tygodnie. Marcel miał go przejrzeć przed pokazaniem dyrekcji. Siada obok z laptopem.', goal: 'Wyjdź z listą konkretnych poprawek.', sees: [{ l: 'Ocena projektu przez Marcela', v: 20, real: 80 }] },
+        { name: 'Marcel', who: 'kolega, który sprawdza projekt', f: 'adhd', tok: 11, nap: 4, intro: 'Projekt Idy jest dobry. Masz trzy uwagi, ale zostawiłeś kartkę przy ekspresie. Za kwadrans następne spotkanie.', goal: 'Przekaż trzy uwagi tak, żeby Ida mogła z nich skorzystać.', sees: [{ l: 'Ile z rozmowy do Ciebie dociera', v: 95, real: 45 }] }],
       steps: [
         { a: 1, opts: [
           o('„Projekt jest dobry. Mam trzy uwagi, pierwsza dotyczy wykresu”.', 4, 1, 0, 3, 'Jaka była druga?', '„Projekt jest… no. Mam uwagi. Dużo”.', 'c', 2, 's'),
@@ -68,8 +68,8 @@
 
     { id: 'Z3', k: 'Z', type: 'pair', title: 'Wieczór osobno', problem: 'Jedno goni, drugie ucieka: przywiązanie lękowe i unikające', q: ['Kto zaczął? Czy da się to ustalić?', 'Jakie jedno zdanie uspokoiłoby Hanię?', 'Jakie jedno zdanie dałoby Igorowi oddech?'],
       roles: [
-        { name: 'Igor', who: 'z Hanią od dwóch lat', f: 'unik', tok: 14, nap: 4, intro: 'Trzeci wieczór z rzędu razem, w tym jeden u jej rodziców. Marzysz o wieczorze z książką i ciszą. Kochasz Hanię. Po prostu brakuje Ci powietrza.', goal: 'Zyskaj wieczór dla siebie i nie zrań Hani.', sees: [{ l: 'Ile wolności Ci zostało', v: 8, real: 85 }] },
-        { name: 'Hania', who: 'z Igorem od dwóch lat', f: 'lek', tok: 12, nap: 4, intro: 'Igor od wczoraj mało mówi. Przygotowałaś kolację. Z poprzedniego związku pamiętasz, że cisza była początkiem końca.', goal: 'Dowiedz się, co się dzieje, i utrzymaj bliskość.', sees: [{ l: 'Szansa, że Igor odchodzi', v: 80, real: 3 }] }],
+        { name: 'Igor', who: 'z Hanią od dwóch lat', f: 'unik', tok: 16, nap: 4, intro: 'Trzeci wieczór z rzędu razem, w tym jeden u jej rodziców. Marzysz o wieczorze z książką i ciszą. Kochasz Hanię. Po prostu brakuje Ci powietrza.', goal: 'Zyskaj wieczór dla siebie i nie zrań Hani.', sees: [{ l: 'Ile wolności Ci zostało', v: 8, real: 85 }] },
+        { name: 'Hania', who: 'z Igorem od dwóch lat', f: 'lek', tok: 14, nap: 4, intro: 'Igor od wczoraj mało mówi. Przygotowałaś kolację. Z poprzedniego związku pamiętasz, że cisza była początkiem końca.', goal: 'Dowiedz się, co się dzieje, i utrzymaj bliskość.', sees: [{ l: 'Szansa, że Igor odchodzi', v: 80, real: 3 }] }],
       steps: [
         { a: 1, opts: [
           o('„Jesteś dziś cichy. Wszystko w porządku?”', 3, 1, 0, 3, 'Powie „tak” i będziesz wiedzieć, że kłamie.', '„Znowu jesteś cichy. Tłumacz się”.', 'a', 2, 'w'),
@@ -99,8 +99,8 @@
 
     { id: 'Z4', k: 'Z', type: 'pair', title: 'Paczka za dziewięćset złotych', problem: 'Pieniądze w parze: zaprzeczanie i surowy sędzia', q: ['Czy Iza usłyszała, ile wynosi dług?', 'Po czym Tomek mógł poznać, że przeprosiny są szczere?', 'Jaki byłby jeden wspólny krok na ten tydzień?'],
       roles: [
-        { name: 'Iza', who: 'zamówiła buty, trzecią parę w tym miesiącu', f: 'zaprz', tok: 14, nap: 3, intro: 'Buty kosztowały dziewięćset złotych. Były przecenione, więc właściwie to oszczędność. Tomek siedzi nad wyciągiem z karty.', goal: 'Dogadaj się z Tomkiem w sprawie pieniędzy.', sees: [{ l: 'Powaga sytuacji', v: 10, real: 75 }] },
-        { name: 'Tomek', who: 'prowadzi domowe rachunki', f: 'kar', tok: 13, nap: 6, intro: 'Na karcie jest cztery tysiące długu. Umawialiście się na zakupy do dwustu złotych bez pytania. Kurier właśnie przyniósł paczkę.', goal: 'Ustalcie, jak spłacić dług, i nie zniszczcie przy tym zaufania.', sees: [{ l: 'Wina Izy', v: 100, real: 50 }] }],
+        { name: 'Iza', who: 'zamówiła buty, trzecią parę w tym miesiącu', f: 'zaprz', tok: 16, nap: 3, intro: 'Buty kosztowały dziewięćset złotych. Były przecenione, więc właściwie to oszczędność. Tomek siedzi nad wyciągiem z karty.', goal: 'Dogadaj się z Tomkiem w sprawie pieniędzy.', sees: [{ l: 'Powaga sytuacji', v: 10, real: 75 }] },
+        { name: 'Tomek', who: 'prowadzi domowe rachunki', f: 'kar', tok: 14, nap: 6, intro: 'Na karcie jest cztery tysiące długu. Umawialiście się na zakupy do dwustu złotych bez pytania. Kurier właśnie przyniósł paczkę.', goal: 'Ustalcie, jak spłacić dług, i nie zniszczcie przy tym zaufania.', sees: [{ l: 'Wina Izy', v: 100, real: 50 }] }],
       steps: [
         { a: 1, opts: [
           o('„Mamy cztery tysiące długu na karcie. Boję się. Usiądziemy do tego?”', 5, 1, 0, 3, 'Prosić? To ona zawiniła.', '„Mamy mały minus na karcie. Usiądziemy kiedyś?”', 's', 0, 'w'),
@@ -124,15 +124,15 @@
           o('„Wybaczę, jak spłacisz co do złotówki”.', 1, 3, 1, 1, 'Sprawiedliwość musi być.', '„Kiedyś się spłaci”.', 'n', 1, 'c'),
           o('„Nie wiem, czy umiem Ci jeszcze ufać”. (I wychodzisz z pokoju)', 0, 2, 1, 1, 'Niech poczuje, co to znaczy.', '„Idę do drugiego pokoju”.', 'n', 1, 'd')] },
         { a: 0, opts: [
-          o('„Zgoda. I skasuję kartę z telefonu, teraz, przy Tobie”.', 6, 2, 0, 3, 'A jeśli trafi się okazja?', '„Skasuję” – do następnego razu.', 'c', -1, 's'),
+          o('„Zgoda. I skasuję kartę z telefonu, teraz, przy Tobie”.', 4, 2, 0, 3, 'A jeśli trafi się okazja?', '„Skasuję” – do następnego razu.', 'c', -1, 's'),
           { ...o('„Dobrze, porozmawiamy po świętach”.', 1, 2, 0, 1, 'Po świętach wszystko wygląda lepiej.', '„Nigdy o tym nie porozmawiamy”.', 'c', 2), e: 1 },
           { ...o('„A zobacz, jak na mnie leżą”.', 0, 3, -2, 0, 'Jak zobaczy, to zrozumie.', 'Kpi z Ciebie. W nowych butach.', 'c', 4, 's'), e: 1 }] }],
       ends: [{ min: 10, t: 'Buty wracają do sklepu, a karta dostaje pierwszą ratę. Nikt nie jest dumny, ale pierwszy raz oboje patrzycie na tę samą liczbę.' }, { min: 5, t: 'Buty stoją w pudełku pod łóżkiem. Tomek sprawdza kartę co wieczór i nic nie mówi. Iza widzi, że sprawdza, i też nic nie mówi.' }, { min: 0, t: 'Dług rośnie do pięciu tysięcy. Tomek ma tabelę win, Iza ma nowe hasło do konta w sklepie. O smutku nikt nie wspomniał.' }] },
 
     { id: 'M3', k: 'M', type: 'pair', title: 'Oddasz mi te dwieście?', problem: 'Dług między przyjaciółmi: chcę być lubiany i przecież mi się należy', q: ['Dlaczego Nadia czekała trzy miesiące?', 'Czy Fabian wiedział, że to dla niej problem?', 'Jak poprosić o zwrot jednym zdaniem?'],
       roles: [
-        { name: 'Nadia', who: 'pożyczyła Fabianowi dwieście złotych', f: 'apro', tok: 15, nap: 4, intro: 'Trzy miesiące temu pożyczyłaś Fabianowi dwieście złotych „do piątku”. Jutro płacisz za pokój i brakuje Ci dokładnie dwustu.', goal: 'Odzyskaj pieniądze i nie strać przyjaciela.', sees: [{ l: 'Jak bardzo Fabian Cię teraz lubi', v: 30, real: 85 }] },
-        { name: 'Fabian', who: 'dusza towarzystwa', f: 'rosz', tok: 14, nap: 3, intro: 'Pijesz kawę na mieście. Nadia jest super, zawsze można na nią liczyć. O dwustu złotych pamiętasz mniej więcej tak, jak o przeglądzie roweru.', goal: 'Utrzymaj przyjaźń i dobre mniemanie o sobie.', sees: [{ l: 'Ile Ty dajesz tej przyjaźni', v: 95, real: 35 }] }],
+        { name: 'Nadia', who: 'pożyczyła Fabianowi dwieście złotych', f: 'apro', tok: 18, nap: 4, intro: 'Trzy miesiące temu pożyczyłaś Fabianowi dwieście złotych „do piątku”. Jutro płacisz za pokój i brakuje Ci dokładnie dwustu.', goal: 'Odzyskaj pieniądze i nie strać przyjaciela.', sees: [{ l: 'Jak bardzo Fabian Cię teraz lubi', v: 30, real: 85 }] },
+        { name: 'Fabian', who: 'dusza towarzystwa', f: 'rosz', tok: 16, nap: 3, intro: 'Pijesz kawę na mieście. Nadia jest super, zawsze można na nią liczyć. O dwustu złotych pamiętasz mniej więcej tak, jak o przeglądzie roweru.', goal: 'Utrzymaj przyjaźń i dobre mniemanie o sobie.', sees: [{ l: 'Ile Ty dajesz tej przyjaźni', v: 95, real: 35 }] }],
       steps: [
         { a: 0, opts: [
           o('„Fabian, potrzebuję tych dwustu złotych do jutra. Brakuje mi na pokój”.', 7, 1, 1, 3, 'Pomyśli, że jesteś skąpa.', '„Oddawaj, dłużniku. Wszyscy słyszą”.', 'a', 3, 'w'),
@@ -163,8 +163,8 @@
 
     { id: 'M4', k: 'M', type: 'pair', title: 'Zdjęcie z urodzin', problem: 'Pominięta na zdjęciu: nieufność i dosłowne czytanie słów', q: ['Gdzie dokładnie rozmowa się rozjechała?', 'Co Wiktor powinien był usłyszeć w zdaniu „no super, dzięki”?', 'Kto miał rację? Czy to dobre pytanie?'],
       roles: [
-        { name: 'Klara', who: 'przyjaciółka Wiktora od liceum', f: 'nieuf', tok: 15, nap: 6, intro: 'Rano widzisz w sieci zdjęcie: Wiktor, tort, osiem osób. Nikt Ci nie powiedział, że świętuje. W liceum też kiedyś zrobili grupę bez Ciebie.', goal: 'Dowiedz się, co się stało, i zdecyduj, co z tą przyjaźnią.', sees: [{ l: 'Szansa, że zrobił to celowo', v: 95, real: 2 }] },
-        { name: 'Wiktor', who: 'wczoraj miał urodziny', f: 'asd', tok: 10, nap: 3, intro: 'Współlokatorzy zrobili Ci niespodziankę. Było głośno, ale miło. Klara pisze, że chce pogadać. Lubisz ją, bo mówi rzeczy wprost. Zwykle.', goal: 'Zachowaj przyjaźń z Klarą.', sees: [{ l: 'Jak bardzo Klara jest zraniona', v: 0, real: 85, note: 'na ekranie: brak danych' }] }],
+        { name: 'Klara', who: 'przyjaciółka Wiktora od liceum', f: 'nieuf', tok: 16, nap: 6, intro: 'Rano widzisz w sieci zdjęcie: Wiktor, tort, osiem osób. Nikt Ci nie powiedział, że świętuje. W liceum też kiedyś zrobili grupę bez Ciebie.', goal: 'Dowiedz się, co się stało, i zdecyduj, co z tą przyjaźnią.', sees: [{ l: 'Szansa, że zrobił to celowo', v: 95, real: 2 }] },
+        { name: 'Wiktor', who: 'wczoraj miał urodziny', f: 'asd', tok: 12, nap: 3, intro: 'Współlokatorzy zrobili Ci niespodziankę. Było głośno, ale miło. Klara pisze, że chce pogadać. Lubisz ją, bo mówi rzeczy wprost. Zwykle.', goal: 'Zachowaj przyjaźń z Klarą.', sees: [{ l: 'Jak bardzo Klara jest zraniona', v: 0, real: 85, note: 'na ekranie: brak danych' }] }],
       steps: [
         { a: 0, opts: [
           o('„Widziałam zdjęcie z urodzin. Jest mi przykro, że nie wiedziałam”.', 6, 1, 0, 3, 'Pokażesz mu, gdzie uderzyć.', '„Widziałam zdjęcie z urodzin. Jest mi przykro, że nie wiedziałam”.', 'd', 1, 'd'),

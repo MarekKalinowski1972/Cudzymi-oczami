@@ -52,6 +52,7 @@
   }
 
   /* ---------- przebieg i omówienie ---------- */
+  const turns = (s, seat) => s.steps.map((_, i) => i).filter(i => E.actors(s, i).includes(seat));
   const toMoves = l => { const m = {}; l.forEach(([i, k, d]) => (m[i] = m[i] || {})[k] = d); return m; };
   const say = (t, f, name, cls) => `<div class="say ${cls}">${face(name, f)}<p><b>${h(name)}</b>${tx(t)}</p></div>`;
   // Zapis scenki widziany przez jedną osobę.
@@ -153,14 +154,14 @@
         const { s, r, seat } = c, me = s.roles[seat], st = r.st[seat]; ph = this.ui.stage; k = s.k; if (ph === 'guess' && !r.done) ph = 'play';
         const others = s.roles.map((x, i) => i !== seat ? x : null).filter(Boolean);
         if (ph === 'intro') o = `<main class="intro"><p class="kt">${E.SETS[k]}</p><h1>${tx(s.title)}</h1>${s.img ? `<img class="pic" src="${h(s.img)}" alt="">` : ''}<div class="card"><p class="role">Grasz: <b>${h(me.name)}</b>, ${tx(me.who)}.</p><p>${tx(me.intro)}</p><p class="goal"><span>Twój cel</span>${tx(me.goal)}</p>${s.warn ? `<p class="warn">${tx(s.warn)}</p>` : ''}</div>
-          <div class="stats">${coins(me.tok, 'bigc')}<span>żetonów akcji</span>${this.nap(me.nap)}</div>${me.sees ? `<div class="mts">${meters(me.sees)}</div>` : ''}
+          <div class="stats">${coins(me.tok, 'bigc')}<span>${me.tok < 5 && me.tok > 1 ? 'żetony' : 'żetonów'} akcji na ${turns(s, seat).length === 3 ? 'trzy decyzje' : pl(turns(s, seat).length, 'decyzję', 'decyzje', 'decyzji')}</span>${this.nap(me.nap)}</div>${me.sees ? `<div class="mts">${meters(me.sees)}</div>` : ''}
           ${others.length ? `<p class="with">W scence: ${others.map(x => h(x.name)).join(', ')}.</p>` : ''}<button class="b main" data-p="begin">Wchodzę w tę rolę</button><button class="lnk" data-p="quit">Nie chcę tej scenki</button></main>`;
         if (ph === 'play') {
           const my = r.who.includes(seat), l = r.done ? [] : E.opts(s, r.step, seat), sl = story(s, r, seat), nw = this.seen || 0;
           const w = r.who.filter(i => i !== seat).map(i => s.roles[i].name), voted = !r.done && s.type === 'group' && !my;
           o = `<div class="hud"><div class="hr">${coins(st.tok)}${this.nap(st.nap)}</div>${me.sees ? meters(me.sees) : ''}</div><main class="play"><div class="log">${sl.map((x, i) => x ? x.replace('class="', `class="${i >= nw ? 'new ' : ''}`) : '').join('')}</div>
           ${r.done ? `<div class="card endc"><p>${tx(r.end.t)}</p>${r.vote ? `<p class="mut">Zespół wybrał: ${tx(s.steps[s.steps.length - 1].opts[r.vote.win].t)}</p>` : ''}</div><button class="b main wide" data-p="end">Zatwierdź zakończenie</button>`
-              : my ? `<div class="ops"><p class="ask">${s.steps[r.step].vote ? `Twój głos. Po krótkiej przerwie masz ${E.BREAK} żetony więcej.` : s.type === 'pair' && !r.step ? 'Zaczynasz. Co robisz?' : 'Co robisz?'}</p>${st.nap >= E.HOT ? '<p class="hot">Napięcie jest skrajne. Możesz zrobić coś innego, niż wybierzesz.</p>' : ''}${l.map((x, i) => { const can = E.canPay(l, i, st.tok); return `<button class="op ${this.sel === i ? 'on' : ''}" data-p="o" data-i="${i}" aria-pressed="${this.sel === i}" ${can ? '' : 'disabled'}>${coins(x.c)}<span><b>${tx(x.t)}</b><i>${can ? tx(x.r) : 'Nie masz na to siły.'}</i></span></button>`; }).join('')}<button class="b main wide" data-p="ok" ${this.sel === null ? 'disabled' : ''}>Robię to</button></div>`
+              : my ? `<div class="ops"><p class="ask"><small>Decyzja ${turns(s, seat).indexOf(r.step) + 1} z ${turns(s, seat).length}</small>${s.steps[r.step].vote ? `Twój głos. Po krótkiej przerwie masz ${E.BREAK} żetony więcej.` : s.type === 'pair' && !r.step ? 'Zaczynasz. Co robisz?' : 'Co robisz?'}</p>${st.nap >= E.HOT ? '<p class="hot">Napięcie jest skrajne. Możesz zrobić coś innego, niż wybierzesz.</p>' : ''}${l.map((x, i) => { const can = E.canPay(l, i, st.tok); return `<button class="op ${this.sel === i ? 'on' : ''}" data-p="o" data-i="${i}" aria-pressed="${this.sel === i}" ${can ? '' : 'disabled'}>${coins(x.c)}<span><b>${tx(x.t)}</b><i>${can ? tx(x.r) : 'Nie masz na to siły.'}</i></span></button>`; }).join('')}<button class="b main wide" data-p="ok" ${this.sel === null ? 'disabled' : ''}>Robię to</button></div>`
                 : `<p class="think"><i></i><i></i><i></i> ${voted ? 'Wybór zapisany. Czekamy na: ' + w.map(h).join(', ') : h(w[0]) + ' się zastanawia'}</p>`}<button class="lnk" data-p="quit">Wychodzę ze scenki</button></main>`; this.seen = sl.length;
         }
         if (ph === 'guess') o = `<main class="guess"><h1>Przez co patrzy ${h(me.name)}?</h1><p>Przypomnij sobie ceny, miny i głos w głowie. Która soczewka to zrobiła?</p>${E.guesses(s, seat).map(f => `<button class="gs" data-p="guess" data-k="${f}">${lens(f)}</button>`).join('')}</main>`;

@@ -24,7 +24,7 @@ window.TEXTS = {
 **Omówienie:** możesz je otworzyć, zanim wszyscy skończą. Pokazuje, co naprawdę padło, co zobaczyła druga strona i jak rozłożyły się wybory.
 
 **Przed trudną scenką** powiedz, że można ją pominąć. Na telefonie jest do tego przycisk.`,
-  help_play: `**Żetony** to Twoja siła. Każdy wybór ma cenę. Czasem dobre wyjście jest bardzo drogie, i to nie przypadek.
+  help_play: `**Żetony** to Twoja siła. Każdy wybór ma cenę, a żetonów rzadko wystarcza na wszystko, więc planuj. Czasem dobre wyjście jest bardzo drogie, i to nie przypadek.
 
 **Napięcie** rośnie od tego, co słyszysz i co dusisz. Przy bardzo wysokim napięciu może się stać coś innego, niż wybierasz.
 
