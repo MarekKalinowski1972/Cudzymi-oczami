@@ -1,0 +1,15 @@
+{
+  "name": "cudzymi-oczami",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Minigry o soczewkach: schematy, zaburzenia, przywiązanie i mechanizmy obronne widziane od środka",
+  "scripts": {
+    "test": "node test/engine.test.js && node test/server.test.mjs",
+    "test:e2e": "python3 test/e2e.py",
+    "start": "node test/local-server.mjs",
+    "balance": "node tools/balance.js"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  }
+}
