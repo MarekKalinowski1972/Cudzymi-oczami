@@ -12,6 +12,10 @@
   let live = [], edit = false, over = {}; const stop = () => { live.forEach(x => x.stop()); live = []; };
   const SP = window.SPRITE, emo = (k, c = '') => SP ? `<span class="em spr ${c}" style="background-position:${(SP.i[k] % SP.w) * 100 / (SP.w - 1)}% ${Math.floor(SP.i[k] / SP.w) * 100 / (SP.h - 1)}%"></span>` : `<img class="em ${c}" src="emoji/${k}.webp" alt="">`;
 
+  // Dopóki palec dotyka ekranu, odświeżanie czeka. Inaczej przycisk mógłby zniknąć w trakcie dotknięcia.
+  let down = false; const up = () => { down = false; };
+  document.addEventListener('pointerdown', () => { down = true; }, true); document.addEventListener('pointercancel', up, true); document.addEventListener('click', up, true); document.addEventListener('pointerup', () => setTimeout(up, 80), true);
+
   /* ---------- klocki ---------- */
   // Soczewka: emoji i nazwa zakreślona kolorem kategorii.
   const lens = (k, c = '') => { const [bg, fg] = E.CAT[E.KIND[k]]; return `<span class="lens ${c}">${emo(k)}<b class="n" style="--b:${bg};--f:${fg}">${h(F(k).name)}</b></span>`; };
@@ -95,9 +99,12 @@
     async poll() {
       const v = await this.api('poll', { p_key: this.me.player_key, p_sig: this.sig });
       if (v.gone) { this.stop(); LS.set('me', null); toast('Nie ma Cię już w tym pokoju.'); if (!this.opt.demo) leave(); return; }
-      if (!v.same) { const g0 = this.v && this.v.game && this.v.game.id; this.sig = v.sig; this.v = v; const g = v.game; if (g && g.id !== g0) { if (this.ui.id !== g.id) { this.ui = { id: g.id, stage: 'intro' }; this.keep(); } this.sel = null; this.seen = 0; this.top = true; } this.render(); }
+      if (down) return;
+      if (!v.same) { const g0 = this.v && this.v.game && this.v.game.id; this.sig = v.sig; this.v = v; const g = v.game; if (g && g.id !== g0) { if (this.ui.id !== g.id) { this.ui = { id: g.id, stage: 'intro' }; this.keep(); } this.sel = null; this.seen = 0; this.top = true; } if (this.face() !== this.shown) this.render(); }
       this.drive();
     }
+    // Skrót tego, co widać. Ekran nie odświeża się pod palcem, gdy zmieniło się coś, czego gracz nie widzi.
+    face() { const v = this.v, g = v.game, c = g && !v.seek && this.calc(); if (!c) return JSON.stringify([v.seek, v.mode === 'trener' ? 0 : v.n, v.score, v.state, v.batch, this.ui.stage]); const { r, seat } = c, st = this.ui.stage; return JSON.stringify([g.id, st, v.score, st === 'play' ? [r.step, r.done, r.who.includes(seat) || r.who] : st === 'debrief' ? g.seats.map(x => x && x.name) : 0]); }
     keep() { if (!this.opt.solo && !this.opt.demo) LS.set('ui', this.ui); }
     get g() { return this.v && this.v.game; }
     calc() { const g = this.g, s = g && E.scene(g.scene); if (!s) return null; return { s, r: E.run(s, toMoves(g.moves.filter(m => m[0] < 90))), seat: g.seat }; }
@@ -146,7 +153,7 @@
         const { s, r, seat } = c, me = s.roles[seat], st = r.st[seat]; ph = this.ui.stage; k = s.k; if (ph === 'guess' && !r.done) ph = 'play';
         const others = s.roles.map((x, i) => i !== seat ? x : null).filter(Boolean);
         if (ph === 'intro') o = `<main class="intro"><p class="kt">${E.SETS[k]}</p><h1>${tx(s.title)}</h1>${s.img ? `<img class="pic" src="${h(s.img)}" alt="">` : ''}<div class="card"><p class="role">Grasz: <b>${h(me.name)}</b>, ${tx(me.who)}.</p><p>${tx(me.intro)}</p><p class="goal"><span>Twój cel</span>${tx(me.goal)}</p>${s.warn ? `<p class="warn">${tx(s.warn)}</p>` : ''}</div>
-          <div class="stats">${coins(st.tok, 'bigc')}<span>żetonów akcji</span>${this.nap(st.nap)}</div>${me.sees ? `<div class="mts">${meters(me.sees)}</div>` : ''}
+          <div class="stats">${coins(me.tok, 'bigc')}<span>żetonów akcji</span>${this.nap(me.nap)}</div>${me.sees ? `<div class="mts">${meters(me.sees)}</div>` : ''}
           ${others.length ? `<p class="with">W scence: ${others.map(x => h(x.name)).join(', ')}.</p>` : ''}<button class="b main" data-p="begin">Wchodzę w tę rolę</button><button class="lnk" data-p="quit">Nie chcę tej scenki</button></main>`;
         if (ph === 'play') {
           const my = r.who.includes(seat), l = r.done ? [] : E.opts(s, r.step, seat), sl = story(s, r, seat), nw = this.seen || 0;
@@ -161,7 +168,7 @@
       }
       this.root.className = (this.opt.demo ? 'ph ' : '') + 'view phone k' + k + ' ph-' + ph; this.root.innerHTML = bar + o;
       if (this.opt.demo) { const f = this.root, nw = $('.log .new', f); f.scrollTop = this.top ? 0 : nw ? nw.offsetTop - 130 : f.scrollTop; } else if (this.top) scrollTo(0, 0); else if (ph === 'play') { const nw = $('.log .new', this.root); if (nw) nw.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
-      this.top = false;
+      this.top = false; this.shown = this.face();
     }
     nap(n) { return `<span class="nap ${n >= E.HOT ? 'hi' : ''}" role="img" aria-label="Napięcie ${n} z 10"><em>Napięcie</em>${Array.from({ length: 10 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`; }
   }
@@ -178,6 +185,7 @@
     args(x) { return { p_code: this.room.code, p_host_key: this.room.host_key, ...x }; }
     async poll() {
       const v = await this.api('host_poll', this.args({ p_sig: this.sig })); if (v.gone) { this.stop(); LS.set('host', null); toast('Ten pokój już nie istnieje.'); return leave(); }
+      if (down) return;
       if (v.same) return; const p0 = this.v && this.v.state.phase; this.sig = v.sig; this.v = v; if (v.state.phase !== p0) { this.tab = v.state.phase === 'lobby' ? 'list' : v.state.phase; this.step = 0; } this.render();
     }
     get scene() { return this.v.state.scene && E.scene(this.v.state.scene); }
@@ -210,7 +218,7 @@
         const first = !v.batch, url = NET.online && !this.opt.demo ? location.origin + location.pathname + '?k=' + this.room.code : ''; let qr = ''; if (url) { const q = qrcode(0, 'M'); q.addData(url); q.make(); qr = `<div class="qr">${q.createSvgTag({ cellSize: 6, margin: 12, scalable: true })}</div>`; }
         o = topbar('Wybierz scenkę', s ? `${code}<button class="b sm" data-h="back">Wróć do scenki</button>` : code) + `<main class="hlist"><aside>${`<p>Wejdź na <b>${h(url ? location.host + location.pathname.replace(/\/$/, '') : 'stronę gry')}</b> i wpisz kod</p><p class="bigcode">${h(this.room.code)}</p>${qr}`}<ul class="who">${v.players.map(p => `<li class="${p.on ? '' : 'off'}">${h(p.name)}<button data-h="kick" data-id="${h(p.id)}" aria-label="Usuń gracza ${h(p.name)}">×</button></li>`).join('') || '<li class="none">Nikogo jeszcze nie ma.</li>'}</ul></aside><section>${chips()}<button class="b sm hide" data-h="hide" aria-pressed="${LS.get('hide', false)}">${LS.get('hide', false) ? 'Pokaż, czego dotyczą scenki' : 'Ukryj opisy problemów na rzutniku'}</button>${sceneList()}</section></main>`;
       } else if (this.tab === 'play') {
-        const t = this.stats(); o = topbar(tx(s.title), code) + `<main class="hplay k${s.k}"><p class="count"><b>${t.done}</b> z ${t.G.length} ${s.type === 'solo' ? 'osób' : 'zespołów'} na mecie</p><ul class="games">${t.G.map(({ g, r }) => `<li class="${r.done ? 'ok' : ''}"><b>${g.seats.map(x => x ? h(x.name || 'nieobecny') : 'komputer').join(', ')}</b><span class="prog">${s.steps.map((_, i) => `<i class="${i < r.step ? 'on' : ''}"></i>`).join('')}</span></li>`).join('')}</ul></main><footer class="foot"><button class="b" data-h="list">Inna scenka</button><button class="b main" data-h="debrief">Omów scenkę</button></footer>`;
+        const t = this.stats(); o = topbar(tx(s.title), code) + `<main class="hplay k${s.k}"><p class="count"><b>${t.done}</b> z ${t.G.length} ${s.type === 'solo' ? t.G.length === 1 ? 'osoby' : 'osób' : t.G.length === 1 ? 'zespołu' : 'zespołów'} na mecie</p><ul class="games">${t.G.map(({ g, r }) => `<li class="${r.done ? 'ok' : ''}"><b>${g.seats.map(x => x ? h(x.name || 'nieobecny') : 'komputer').join(', ')}</b><span class="prog">${s.steps.map((_, i) => `<i class="${i < r.step ? 'on' : ''}"></i>`).join('')}</span></li>`).join('')}</ul></main><footer class="foot"><button class="b" data-h="list">Inna scenka</button><button class="b main" data-h="debrief">Omów scenkę</button></footer>`;
       } else if (this.tab === 'debrief') {
         const t = this.stats(), n = s.steps.length, i = Math.min(this.step, n - 1), st = s.steps[i], bar = (l, c, f) => { const sum = c.reduce((a, b) => a + b, 0); return `<ul class="bars">${l.map((x, j) => `<li><div class="tr"><i style="width:${sum ? 100 * c[j] / sum : 0}%"></i></div><b class="pc">${c[j]}</b><div class="bt">${f(x, j)}</div></li>`).join('')}</ul>`; };
         let body = '';

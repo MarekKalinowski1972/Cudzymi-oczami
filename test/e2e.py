@@ -31,9 +31,20 @@ try:
             p = page(390, 844, U + '/?k=' + code); assert p.input_value('[name=k]') == code; p.fill('[name=n]', n); p.click('.join .main'); p.wait_for_selector('.pick'); ph.append(p)
         assert 'podporządkowanie' not in ph[0].inner_text('.scenes').lower(), 'gracz nie widzi, czego dotyczy scenka'
         h.wait_for_function("document.querySelectorAll('ul.who li').length===3")
+        # Ktoś dołącza dokładnie wtedy, gdy trener naciska scenkę: dotknięcie nie ginie.
+        x = h.query_selector('[data-s=P3]').bounding_box(); h.mouse.move(x['x'] + 40, x['y'] + 40); h.mouse.down(); late = page(390, 844, U + '/?k=' + code); late.fill('[name=n]', 'Dan'); late.click('.join .main'); late.wait_for_selector('.pick'); h.wait_for_timeout(2200); h.mouse.up(); h.wait_for_selector('dialog[open] [data-go]'); h.click('dialog [data-x]'); h.wait_for_function("document.querySelectorAll('ul.who li').length===4"); h.click('ul.who li:last-child button'); h.wait_for_function("document.querySelectorAll('ul.who li').length===3"); late.wait_for_selector('.home h1'); late.close()
         # Scenka dla par przy trzech osobach: ktoś gra z komputerem.
         h.click('[data-s=P3]'); assert 'Jedno miejsce zajmie komputer' in h.inner_text('dialog'); h.click('[data-go]'); h.wait_for_selector('.hplay'); assert h.inner_text('.games').count('komputer') == 1
-        for p in ph: p.wait_for_selector('.intro'); p.click('[data-p=begin]')
+        for p in ph: p.wait_for_selector('.intro')
+        # Ruch partnera nie odświeża ekranu startowego ani nie zmienia pokazanego napięcia.
+        first = [p for p in ph if 'Grasz: Renata' in p.inner_text('.intro')]; other = [p for p in ph if 'Grasz: Olek' in p.inner_text('.intro')]
+        if other and first:
+            for p in other: p.evaluate("document.querySelector('.intro').dataset.t='1'"); p.nap = p.get_attribute('.intro .nap', 'aria-label')
+            for p in first: p.click('[data-p=begin]'); p.click('.op'); p.click('[data-p=ok]')
+            h.wait_for_timeout(3500)
+            for p in other: assert p.get_attribute('.intro', 'data-t') == '1' and p.get_attribute('.intro .nap', 'aria-label') == p.nap, 'ekran startowy się odświeżył'
+        for p in ph:
+            if p.query_selector('[data-p=begin]'): p.click('[data-p=begin]')
         finish(ph); h.wait_for_function("document.querySelector('.count').textContent.includes('2 z 2')"); print('para i osoba z komputerem: OK')
         h.click('[data-h=debrief]'); h.wait_for_selector('.hdeb'); fits(h, 'omówienie'); h.click('[data-h=step][data-i="3"]'); assert 'Olek' in h.inner_text('.turn'); h.click('[data-h=lensinfo]'); h.wait_for_selector('dialog[open]'); h.click('[data-x]')
         s0 = sql('select sum(score) s, count(*) n from co_players')[0]; assert s0['s'] > 0
