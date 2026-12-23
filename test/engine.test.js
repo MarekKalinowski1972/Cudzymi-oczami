@@ -19,4 +19,6 @@ const z = E.scene('Z2'); assert.equal(E.run(z, { 0: { 0: { o: 1 } }, 1: { 0: { o
 // Druga strona nie czyta „Wychodzisz” o kimś innym: każdy czyn ma wersję w trzeciej osobie, a każdy klucz pasuje do istniejącej opcji.
 { const all = new Set(); for (const s of SCENES) if (s.type !== 'solo') for (const st of s.steps) if (!st.vote) for (const o of (st.per || [st.opts]).flat()) { all.add(o.t); if (o.t.replace(/„[^”]*”/g, '').replace(/[\s.,:–?!]/g, '')) assert(THIRD[o.t], s.id + ' ' + o.t); }
   for (const k in THIRD) assert(all.has(k), 'nieużywany: ' + k); }
+// Na każdym kroku i na każdej drodze gracza stać na co najmniej dwie opcje.
+for (const s of SCENES) s.roles.forEach((r, k) => { const turns = s.steps.map((_, i) => i).filter(i => E.actors(s, i).includes(k)); const go = (n, tok, path) => { if (n === turns.length) return; const i = turns[n], l = E.opts(s, i, k), t = tok + (s.steps[i].vote ? E.BREAK : 0), ok = l.map((_, o) => o).filter(o => E.canPay(l, o, t)); assert(ok.length > 1, `${s.id} ${r.name}: jedna opcja po drodze ${path}`); ok.forEach(o => go(n + 1, t - l[o].c, path + (o + 1))); }; go(0, r.tok, ''); });
 console.log('zasady i treść OK');

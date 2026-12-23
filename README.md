@@ -10,7 +10,7 @@ Minigry decyzyjne. Każda postać patrzy przez soczewkę (schemat, zaburzenie, s
 
 ## Zasady
 
-- Żetony akcji płacą za wybory. Cena przez soczewkę (`c`) różni się od zwykłej (`c0`). Najtańsza opcja jest zawsze dostępna.
+- Żetony akcji płacą za wybory. Cena przez soczewkę (`c`) różni się od zwykłej (`c0`). Najtańsza opcja jest zawsze dostępna, a na każdym kroku stać gracza na co najmniej dwie (`node tools/forced.js`).
 - Napięcie 0–10. Przy 9 i więcej trudny wybór (cena od 4) zamienia się w najtańszy odruch. Niektóre opcje mają własny automatyzm (`auto`): próg napięcia i skutek. `soft: 1` oznacza odruch, który nie zamyka drogi do dobrego zakończenia, a `why` to jego wyjaśnienie w omówieniu.
 - Punkty do 100: własne wybory 60 (względem najlepszego możliwego wyniku roli), zakończenie 20, odgadnięcie soczewki 20.
 - Przemoc zawsze zamyka drogę do dobrego zakończenia. Omówienie mówi wprost o odpowiedzialności i podaje numery pomocy.

@@ -38,7 +38,7 @@
     { id: 'P4', k: 'P', type: 'pair', title: 'Parę uwag do projektu', problem: 'Informacja zwrotna: wstyd z jednej strony, dziurawa uwaga z drugiej', q: ['Które zdanie Marcela zabolało, choć nie miało?', 'Jak Ida mogła sprawdzić, co Marcel usłyszał?', 'Jak dawać uwagi, żeby dało się z nich skorzystać?'],
       roles: [
         { name: 'Ida', who: 'autorka projektu', f: 'wstyd', tok: 13, nap: 5, intro: 'Robiłaś ten projekt trzy tygodnie. Marcel miał go przejrzeć przed pokazaniem dyrekcji. Siada obok z laptopem.', goal: 'Wyjdź z listą konkretnych poprawek.', sees: [{ l: 'Ocena projektu przez Marcela', v: 20, real: 80 }] },
-        { name: 'Marcel', who: 'kolega, który sprawdza projekt', f: 'adhd', tok: 11, nap: 4, intro: 'Projekt Idy jest dobry. Masz trzy uwagi, ale zostawiłeś kartkę przy ekspresie. Za kwadrans następne spotkanie.', goal: 'Przekaż trzy uwagi tak, żeby Ida mogła z nich skorzystać.', sees: [{ l: 'Ile z rozmowy do Ciebie dociera', v: 95, real: 45 }] }],
+        { name: 'Marcel', who: 'kolega, który sprawdza projekt', f: 'adhd', tok: 12, nap: 4, intro: 'Projekt Idy jest dobry. Masz trzy uwagi, ale zostawiłeś kartkę przy ekspresie. Za kwadrans następne spotkanie.', goal: 'Przekaż trzy uwagi tak, żeby Ida mogła z nich skorzystać.', sees: [{ l: 'Ile z rozmowy do Ciebie dociera', v: 95, real: 45 }] }],
       steps: [
         { a: 1, opts: [
           o('„Projekt jest dobry. Mam trzy uwagi, pierwsza dotyczy wykresu”.', 4, 1, 0, 3, 'Jaka była druga?', '„Projekt jest… no. Mam uwagi. Dużo”.', 'c', 2, 's'),
