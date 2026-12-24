@@ -1,5 +1,5 @@
 // Sprawdza, czy każda rola ma realny wybór, a najlepsze zakończenie jest osiągalne.
-global.window = global; for (const f of ['factors', 'factors2', 'factors3', 'scenes-solo', 'scenes-pair', 'scenes-group', 'scenes-praca', 'scenes-zwiazek', 'scenes-mlodzi', 'scenes-cialo', 'third']) require('../data/' + f + '.js'); require('../engine.js');
+global.window = global; for (const f of ['factors', 'factors2', 'factors3', 'factors4', 'scenes-solo', 'scenes-pair', 'scenes-group', 'scenes-praca', 'scenes-zwiazek', 'scenes-mlodzi', 'scenes-cialo', 'scenes-grupa', 'third']) require('../data/' + f + '.js'); require('../engine.js');
 const E = ENGINE; let bad = 0;
 for (const s of SCENES) {
   const b = s.roles.map((_, k) => E.best(s, k)), full = s.roles.map((_, k) => 3 * s.steps.filter((_, i) => E.actors(s, i).includes(k)).length);

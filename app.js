@@ -60,7 +60,7 @@
     const R = s.roles, out = []; const sitc = i => { if (s.type === 'pair') return ''; const x = E.sit(s, i, seat, r.log.slice(0, i)); return `<div class="sit">${x.f ? face(s.partner || 'Ola', x.f) : ''}<p>${tx(x.t)}</p></div>`; };
     r.log.forEach((rec, i) => {
       out.push(sitc(i)); rec.forEach(q => {
-        if (q.seat === seat) { const o = E.opts(s, i, seat)[q.o]; out.push(q.auto ? `<div class="auto"><p class="w"><span>Twój wybór</span>${tx(o.t)}</p><p class="s"><span>Stało się</span>${tx(q.real.t)}</p></div>` : `<div class="say me"><p>${tx(o.t)}</p></div>`); }
+        if (q.seat === seat) { const o = E.opts(s, i, seat)[q.o]; out.push(q.auto ? `<div class="auto"><p class="w"><span>Twój wybór</span>${tx(o.t)}</p><p class="s"><span>Stało się</span>${tx(q.real.t)}</p></div>` : `<div class="say me"><p>${tx(o.t)}</p></div>${q.real.plus ? `<p class="ally">Masz sojusznika. Odzyskujesz ${pl(q.real.plus, 'żeton', 'żetony', 'żetonów')}.</p>` : ''}`); }
         else if (!s.steps[i].vote) { const x = E.heard(s, q, seat); out.push(say(x.t, x.f, R[q.seat].name, 'he')); }
       });
     });

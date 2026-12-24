@@ -1,5 +1,5 @@
 // Dobiera żetony (i w parach napięcie) tak, by rozsądna gra zwykle prowadziła do dobrego końca. node tools/tune.js P6 Z10 ... (bez zapisu: pokazuje propozycje; --write zapisuje)
-global.window = global; const fs = require('fs'), D = __dirname + '/../data/'; for (const f of ['factors', 'factors2', 'factors3', 'scenes-solo', 'scenes-pair', 'scenes-group', 'scenes-praca', 'scenes-zwiazek', 'scenes-mlodzi', 'scenes-cialo', 'third']) require(D + f + '.js');
+global.window = global; const fs = require('fs'), D = __dirname + '/../data/'; for (const f of ['factors', 'factors2', 'factors3', 'factors4', 'scenes-solo', 'scenes-pair', 'scenes-group', 'scenes-praca', 'scenes-zwiazek', 'scenes-mlodzi', 'scenes-cialo', 'scenes-grupa', 'third']) require(D + f + '.js');
 const src = fs.readFileSync(__dirname + '/../engine.js', 'utf8'), write = process.argv.includes('--write'), ids = process.argv.slice(2).filter(x => !x.startsWith('--'));
 (0, eval)(src); const E = ENGINE;
 const ideal = (s, k) => s.steps.reduce((a, _, i) => E.actors(s, i).includes(k) ? a + Math.min(...E.opts(s, i, k).filter(o => o.v === 3).map(o => o.c)) : a, 0);

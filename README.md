@@ -32,6 +32,8 @@ Ilustracja scenki: pole „Adres ilustracji” w trybie autora (`img`).
 
 `data/scenes-cialo.js` to scenki o stanie ciała, przewadze, pociągu i reakcji świadka. Soczewki takie jak senność czy głód to chwilowe stany, a nie cechy. Libido występuje tylko w scence dla dorosłych (Z18), z ostrzeżeniem i możliwością pominięcia, a nacisk po odmowie zawsze zamyka drogę do dobrego zakończenia. Kolory kategorii i ikony są takie same jak w Atlasie umysłu i na kartach.
 
+`data/scenes-grupa.js` i `data/factors4.js` dodają substancje, wpływ grupy, nawyk i kompetencje. To stany, sytuacje albo rzeczy, których można się nauczyć, a nie cechy. Pole `plus` oddaje żetony, gdy postać znajduje sojusznika. Prowadzenie po alkoholu, cios i zostawienie pijanej osoby bez opieki zawsze zamykają drogę do dobrego zakończenia. W omówieniu są numery pomocy.
+
 ## Testy
 
 `npm install`, `npm test` (zasady, treść i skrypt SQL na prawdziwym PostgreSQL), `npm run balance` (czy każde zakończenie jest osiągalne), `node tools/tune.js P6 …` (propozycja liczby żetonów), `npm run test:e2e` (trener i telefony w Chrome). `npm start` uruchamia całą grę lokalnie.
