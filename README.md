@@ -1,6 +1,6 @@
 # Cudzymi oczami
 
-Minigry decyzyjne. Każda postać patrzy przez soczewkę (schemat, zaburzenie, styl przywiązania, mechanizm obronny, cecha), która zmienia ceny wyborów, słowa partnera i wskaźniki na ekranie. Gracz odgaduje soczewkę dopiero po scence. 45 scenek: praca, związek, młodzi dorośli (w każdej kategorii 6 solo, 6 dla par, 1 dla trójki i 2 dla czwórki). 85 soczewek.
+Minigry decyzyjne. Każda postać patrzy przez soczewkę (schemat, zaburzenie, styl przywiązania, mechanizm obronny, cecha), która zmienia ceny wyborów, słowa partnera i wskaźniki na ekranie. Gracz odgaduje soczewkę dopiero po scence. 54 scenki: praca, związek, młodzi dorośli (w każdej kategorii 8 solo, 7 dla par, 1 dla trójki i 2 dla czwórki). 91 soczewek.
 
 ## Tryby
 
@@ -21,7 +21,7 @@ Minigry decyzyjne. Każda postać patrzy przez soczewkę (schemat, zaburzenie, s
 |---|---|
 | `data/scenes-*.js` | scenki (opis pól na początku każdego pliku) |
 | `data/third.js` | czyny w trzeciej osobie, tak jak widzi je partner i trener |
-| `data/factors.js`, `data/factors2.js`, `data/texts.js` | soczewki, pomoc, dopiski „to jeszcze nie diagnoza” |
+| `data/factors.js`, `data/factors2.js`, `data/factors3.js`, `data/texts.js` | soczewki, pomoc, dopiski „to jeszcze nie diagnoza” |
 | `engine.js` | przebieg, automatyzm, punkty, komputer jako partner |
 | `net.js` | Supabase, tryb bez sieci, konto autora |
 | `app.js`, `styles.css` | ekrany |
@@ -29,6 +29,8 @@ Minigry decyzyjne. Każda postać patrzy przez soczewkę (schemat, zaburzenie, s
 | `config.js` | adres i publiczny klucz projektu Supabase; puste = tylko tryby bez sieci |
 
 Ilustracja scenki: pole „Adres ilustracji” w trybie autora (`img`).
+
+`data/scenes-cialo.js` to scenki o stanie ciała, przewadze, pociągu i reakcji świadka. Soczewki takie jak senność czy głód to chwilowe stany, a nie cechy. Libido występuje tylko w scence dla dorosłych (Z18), z ostrzeżeniem i możliwością pominięcia, a nacisk po odmowie zawsze zamyka drogę do dobrego zakończenia. Kolory kategorii i ikony są takie same jak w Atlasie umysłu i na kartach.
 
 ## Testy
 

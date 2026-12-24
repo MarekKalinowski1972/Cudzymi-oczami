@@ -72,7 +72,7 @@ try:
         # Wszystkie scenki solo z komputerem, oba kierunki opcji.
         s = page(390, 844); s.click('[data-m=solo]')
         for i in [x['id'] for x in s.evaluate('SCENES.map(s=>({id:s.id}))')]: s.click(f'[data-s={i}]'); s.wait_for_selector('.intro'); fits(s, i); s.click('[data-p=begin]'); finish([s]); fits(s, i + ' omówienie'); s.click('[data-p=quit]'); s.wait_for_selector('.pick')
-        s.click('[data-fk=""]') if s.query_selector('[data-fk=""]') else 0; n = s.inner_text('.pick'); assert n.count('już była') == 45, n.count('już była'); print('45 scenek z komputerem: OK')
+        s.click('[data-fk=""]') if s.query_selector('[data-fk=""]') else 0; n = s.inner_text('.pick'); assert n.count('już była') == 54, n.count('już była'); print('54 scenki z komputerem: OK')
         l = page(1280, 800); l.click('[data-m=lib]'); l.click('[data-s=P1]'); assert 'Nadmierne wymagania' in l.inner_text('dialog'); l.click('[data-x]'); l.click('[data-l=tab][data-k=f]'); l.click('[data-fx=podp]'); l.click('[data-x]'); l.click('[data-l=in]'); assert 'Konto autora' in l.inner_text('dialog')
         print('błędy:', err or 'brak')
 finally: srv.terminate()

@@ -1,5 +1,5 @@
 // Czy na każdym kroku gracz ma prawdziwy wybór (co najmniej dwie opcje, na które go stać)? node tools/forced.js
-global.window = global; const D = __dirname + '/../'; for (const f of ['factors', 'factors2', 'scenes-solo', 'scenes-pair', 'scenes-group', 'scenes-praca', 'scenes-zwiazek', 'scenes-mlodzi', 'third']) require(D + 'data/' + f + '.js');
+global.window = global; const D = __dirname + '/../'; for (const f of ['factors', 'factors2', 'factors3', 'scenes-solo', 'scenes-pair', 'scenes-group', 'scenes-praca', 'scenes-zwiazek', 'scenes-mlodzi', 'scenes-cialo', 'third']) require(D + 'data/' + f + '.js');
 (0, eval)(require('fs').readFileSync(D + 'engine.js', 'utf8')); const E = ENGINE; let bad = 0;
 for (const s of SCENES) s.roles.forEach((r, k) => {
   const turns = s.steps.map((_, i) => i).filter(i => E.actors(s, i).includes(k)), out = [];

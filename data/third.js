@@ -95,5 +95,13 @@ window.THIRD = {
   'Rzucasz telefonem o ścianę.': 'Lena rzuca telefonem o ścianę.',
   'Wychodzisz i trzaskasz drzwiami.': 'Lena wychodzi i trzaska drzwiami.',
   '„Zapytaj Bartka” – mówisz cicho.': '„Zapytaj Bartka” – mówi cicho Zuza.',
-  'Piszesz do Matyldy: „Wiemy, że to Ty”.': 'Kacper pisze do Matyldy: „Wiemy, że to Ty”.'
+  'Piszesz do Matyldy: „Wiemy, że to Ty”.': 'Kacper pisze do Matyldy: „Wiemy, że to Ty”.',
+  'Milkniesz i patrzysz na zegar nad drzwiami.': 'Natalia milknie i patrzy na zegar nad drzwiami.',
+  'Obejmujesz ją i czekasz, co zrobi.': 'Bartek obejmuje Martę i czeka, co zrobi.',
+  'Udajesz, że już śpisz.': 'Marta udaje, że już śpi.',
+  '„Dobrze, nie dziś” – i kładziesz się obok, bez kolejnych prób.': '„Dobrze, nie dziś” – i Bartek kładzie się obok, bez kolejnych prób.',
+  'Odwracasz się do ściany i śpisz po trzech sekundach.': 'Marta odwraca się do ściany i śpi po trzech sekundach.',
+  'Kopiesz kosz na śmieci.': 'Filip kopie kosz na śmieci.',
+  'Siadasz na krawężniku i zamykasz oczy.': 'Iga siada na krawężniku i zamyka oczy.',
+  'Wyjmujesz z plecaka zgniecioną bułkę: „Pół Twoje. Potem decydujemy”.': 'Iga wyjmuje z plecaka zgniecioną bułkę: „Pół Twoje. Potem decydujemy”.',
 };

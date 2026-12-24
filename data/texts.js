@@ -1,7 +1,7 @@
 // Teksty pomocy i wyjaśnień. Każdy można zmienić w trybie autora.
 window.TEXTS = {
   tagline: 'Ta sama rozmowa, dwie różne sceny. Zagraj osobę, która widzi świat przez zniekształcającą soczewkę, i zgadnij, co to za soczewka.',
-  info: `**O co chodzi?** Każda postać patrzy przez soczewkę: schemat, zaburzenie, styl przywiązania albo mechanizm obronny. Soczewka zmienia ceny wyborów, słowa innych osób i wskaźniki na ekranie. Gracz tego nie wie. Dowiaduje się po scence.
+  info: `**O co chodzi?** Każda postać patrzy przez soczewkę: schemat, zaburzenie, styl przywiązania, mechanizm obronny, a czasem zwykły brak snu, głód albo przewagę nad kimś. Soczewka zmienia ceny wyborów, słowa innych osób i wskaźniki na ekranie. Gracz tego nie wie. Dowiaduje się po scence.
 
 **Po co?** Żeby poczuć od środka, dlaczego ktoś wybiera źle, choć z zewnątrz dobre wyjście jest oczywiste. Zrozumieć to nie znaczy usprawiedliwić.
 
@@ -9,7 +9,7 @@ window.TEXTS = {
 
 **Kiedy przerwać?** Zawsze możesz wyjść ze scenki, bez podawania powodu. Jeśli któryś temat dotyczy Cię osobiście, porozmawiaj z kimś zaufanym lub ze specjalistą. Telefon wsparcia dla dorosłych w kryzysie emocjonalnym: **116 123**. Dla dzieci i młodzieży: **116 111**. Niebieska Linia dla osób doznających przemocy: **800 120 002**. Nagłe zagrożenie: **112**.
 
-**Skąd treść?** Schematy: J. E. Young, J. S. Klosko, M. E. Weishaar, Schema Therapy (2003). Część soczewek to propozycje z autorskiego modelu „Elementale umysłu” i omówienie wtedy o tym mówi. Scenki, liczby i ceny są autorskie i służą rozmowie, a nie pomiarowi.`,
+**Skąd treść?** Sen i emocje: Palmer i in. (2024), przegląd 154 eksperymentów. Głód i złość: Swami i in. (2022), badanie pokazuje związek, a nie przyczynę. Władza: metaanaliza w Psychological Bulletin (2025). Asertywność: Speed, Goldstein i Goldfried (2018). Moralne wyłączenie: Bandura (1999). Schematy: J. E. Young, J. S. Klosko, M. E. Weishaar, Schema Therapy (2003). Część soczewek to propozycje z autorskiego modelu „Elementale umysłu” i omówienie wtedy o tym mówi. Scenki, liczby i ceny są autorskie i służą rozmowie, a nie pomiarowi.`,
   help_home: `**Mam kod:** wpisz kod z ekranu trenera i swój pseudonim.
 
 **Prowadzę zajęcia:** ten ekran pokazujesz na rzutniku. Uczestnicy dołączają telefonami. Wybierasz scenkę, a gra sama łączy ludzi w pary lub czwórki.
@@ -49,6 +49,10 @@ Nie wiesz, czy ekran mówi prawdę. Druga osoba też tego nie wie.`,
   note_15: 'Tego schematu nie ma na liście Younga. To propozycja z autorskiego modelu, pomocna w rozmowie, a nie diagnoza.',
   note_16: 'Tej nazwy nie ma na oficjalnych listach rozpoznań. Opisuje jednak prawdziwy kłopot, o którym warto porozmawiać ze specjalistą, jeśli przeszkadza w życiu.',
   note_17: 'To robocza nazwa sposobu radzenia sobie z trudnym uczuciem. Każdy czasem tak robi.',
+  note_19: 'To chwilowy stan ciała, który zna każdy. Mija po śnie albo posiłku i nie mówi, jaki ktoś jest. Wyjaśnia zachowanie, ale go nie usprawiedliwia.',
+  note_20: 'To nie cecha człowieka, tylko coś, co jest między dwiema osobami. W innej relacji ta sama osoba może patrzeć zupełnie inaczej.',
+  note_21: 'To odruch, który włącza się sam przy silnym zagrożeniu. Nikt go nie wybiera i nie jest to ani tchórzostwo, ani zgoda.',
+  note_22: 'Popęd ma prawie każdy, w różnym nasileniu, które zmienia się z wiekiem, zdrowiem i zmęczeniem. Mała ochota też jest w porządku.',
   note_18: 'To cecha, która u każdego ma inne nasilenie. Nie jest zaburzeniem.',
   habit: 'Napięcie było tak wysokie, że zamiast trudnego wyboru wyszedł odruch, czyli to, co najłatwiejsze. Tak działa automatyzm. Dlatego trudne rozmowy lepiej przerwać i dokończyć później.',
   own: 'Chęć była dobra, a skutek zły. Przy skrajnym napięciu odruch bywa szybszy niż decyzja. To wyjaśnia, co się stało, ale niczego nie usprawiedliwia. Odepchnięcie to przemoc. Odpowiada za nie ten, kto odepchnął, nigdy druga osoba.',
@@ -59,5 +63,9 @@ Nie wiesz, czy ekran mówi prawdę. Druga osoba też tego nie wie.`,
   help_rozszcz: 'Poniżanie i strach przed reakcją partnera to też przemoc, nawet bez uderzenia. Niebieska Linia 800 120 002, bezpłatnie, całą dobę. Możesz tam zadzwonić także w sprawie przyjaciółki lub przyjaciela.',
   help_panika: 'Pierwszy taki epizod, silny ból w klatce piersiowej, omdlenie albo objawy, które nie mijają, wymagają pomocy medycznej: 112.',
   help_bpd: 'Telefon wsparcia dla dorosłych w kryzysie emocjonalnym: 116 123, bezpłatnie, całą dobę. W nagłym zagrożeniu życia: 112.',
+  help_zamroz: 'Gdy ktoś jest w niebezpieczeństwie: 112. O przemocy możesz porozmawiać z Niebieską Linią: 800 120 002, bezpłatnie, całą dobę. Telefon dla dzieci i młodzieży: 116 111. Świadek też może zadzwonić.',
+  help_libido: 'Nacisk, żeby zgodzić się na seks, to przemoc, także w związku. Niebieska Linia: 800 120 002, bezpłatnie, całą dobę. Gdy różnica ochoty trwa długo i boli, pomaga lekarz seksuolog albo terapia pary.',
+  help_przewaga: 'O nękaniu w pracy możesz porozmawiać z Państwową Inspekcją Pracy: bezpłatne porady telefoniczne i na miejscu. Od 5 listopada 2026 mobbing to uporczywe nękanie: powtarzalne, nawracające albo stałe.',
+  help_sennosc: 'Senność za kierownicą zatrzymuje tylko sen. Jeśli od tygodni źle śpisz, porozmawiaj z lekarzem.',
   help_doznan: 'Gdy ktoś chce prowadzić po alkoholu: zabierz kluczyki i zaproponuj inny powrót. Jeśli mimo to odjedzie, zadzwoń pod 112. To może uratować życie.'
 };

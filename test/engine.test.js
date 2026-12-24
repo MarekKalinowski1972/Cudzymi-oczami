@@ -1,7 +1,7 @@
 // Treść i zasady: komplet pól, zawsze jest wybór, wynik zawsze w 0–100, ten sam zapis daje ten sam wynik.
-const assert = require('assert'); global.window = global; for (const f of ['factors', 'factors2', 'scenes-solo', 'scenes-pair', 'scenes-group', 'scenes-praca', 'scenes-zwiazek', 'scenes-mlodzi', 'third', 'texts']) require('../data/' + f + '.js'); require('../engine.js');
-const E = ENGINE; assert.equal(SCENES.length, 45); assert.equal(new Set(SCENES.map(s => s.id)).size, 45); assert.equal(new Set(SCENES.map(s => s.title)).size, 45); const F = new Set(), T = 'nsadcwx';
-for (const k of 'PZM') { const l = SCENES.filter(s => s.k === k); assert.equal(l.length, 15); for (const [n, c] of [[1, 6], [2, 6], [3, 1], [4, 2]]) assert.equal(l.filter(s => s.roles.length === n).length, c, k + n); }
+const assert = require('assert'); global.window = global; for (const f of ['factors', 'factors2', 'factors3', 'scenes-solo', 'scenes-pair', 'scenes-group', 'scenes-praca', 'scenes-zwiazek', 'scenes-mlodzi', 'scenes-cialo', 'third', 'texts']) require('../data/' + f + '.js'); require('../engine.js');
+const E = ENGINE; assert.equal(SCENES.length, 54); assert.equal(new Set(SCENES.map(s => s.id)).size, 54); assert.equal(new Set(SCENES.map(s => s.title)).size, 54); const F = new Set(), T = 'nsadcwx';
+for (const k of 'PZM') { const l = SCENES.filter(s => s.k === k); assert.equal(l.length, 18); for (const [n, c] of [[1, 8], [2, 7], [3, 1], [4, 2]]) assert.equal(l.filter(s => s.roles.length === n).length, c, k + n); }
 for (const k in FACTORS) { for (const p of ['name', 'o', 'd', 'w', 'z']) assert(FACTORS[k][p], k + p); assert(E.CAT[E.KIND[k]], k); assert(TEXTS['note_' + E.KIND[k]], k); assert(require('fs').existsSync(__dirname + '/../emoji/' + k + '.webp'), k); }
 for (const s of SCENES) {
   assert(({ solo: [1], pair: [2], group: [3, 4] })[s.type].includes(s.roles.length)); assert(s.q.length >= 3); s.roles.forEach((r, k) => { F.add(r.f); assert(FACTORS[r.f], s.id); const g = E.guesses(s, k); assert.equal(new Set(g).size, 3); assert(g.includes(r.f)); });
